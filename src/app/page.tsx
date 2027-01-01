@@ -26,7 +26,9 @@ export default function Page(){
  const profileSchema={
   '@context':'https://schema.org',
   '@type':'Person',
+  '@id':'/#person',
   name:me.name,
+  url:'/',
   jobTitle:'Senior Software Developer',
   description:'Senior Software Developer in Navi Mumbai specializing in .NET, AI, ERP, CRM, and enterprise applications.',
   email:me.email,
