@@ -23,7 +23,19 @@ export default function Page(){
   if(['name','email','subject','message'].some(k=>!v(k)))return setSent('Fill in all four fields.');
   location.href=`mailto:${me.email}?subject=${encodeURIComponent(v('subject'))}&body=${encodeURIComponent(`${v('message')}\n\n${v('name')} (${v('email')})`)}`;
   setSent('Your email app should open. Press send there to deliver the message.')};
- return <main><div aria-hidden className="spot"/><Scene/>
+ const profileSchema={
+  '@context':'https://schema.org',
+  '@type':'Person',
+  name:me.name,
+  jobTitle:'Senior Software Developer',
+  description:'Senior Software Developer in Navi Mumbai specializing in .NET, AI, ERP, CRM, and enterprise applications.',
+  email:me.email,
+  telephone:me.phone,
+  address:{'@type':'PostalAddress',addressLocality:'Navi Mumbai',addressCountry:'IN'},
+  sameAs:me.social.map(([,url])=>url),
+  knowsAbout:['.NET development','Artificial intelligence','ERP systems','CRM platforms','Enterprise software'],
+ };
+ return <main><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(profileSchema).replace(/</g,'\\u003c')}}/><div aria-hidden className="spot"/><Scene/>
   <Navbar/>
   <section id="Home" className="l">
    <p className="font-medium text-slate-400">Hello, I’m</p>
